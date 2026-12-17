@@ -1,9 +1,40 @@
-
 # Cloudspace
 
 Cloudspace is a cloud-based file storage and sharing application developed as a group project for DAT515 – Cloud Computing at the University of Stavanger.
 
 The application allows authenticated users to upload, manage, download and share files through a web interface.
+
+## Application Screenshots
+
+### Login Page
+
+The Cloudspace login page, supporting local authentication and Keycloak.
+
+![Cloudspace Login](screenshots/login.png)
+
+### File Dashboard
+
+The main dashboard displaying uploaded files, storage usage and file management options.
+
+![File Dashboard](screenshots/dashboard.png)
+
+### File Sharing
+
+Users can share files with other registered Cloudspace users.
+
+![File Sharing](screenshots/sharing.png)
+
+### Shared with Me
+
+A separate view showing files shared with the logged-in user.
+
+![Shared with Me](screenshots/shared-with-me.png)
+
+### Keycloak Authentication
+
+External authentication using Keycloak and OpenID Connect (OIDC).
+
+![Keycloak Login](screenshots/keycloak-login.png)
 
 ## Features
 
@@ -32,10 +63,11 @@ The Go application serves both the frontend and backend API. PostgreSQL stores a
 
 ```text
 .
-├── cmd/                 # Application entry point
-├── frontend/            # Web interface and frontend tests
-├── internal/            # Backend application logic
-├── kubernetes/          # Kubernetes manifests
+├── cmd/                  # Application entry point
+├── frontend/             # Web interface and frontend tests
+├── internal/             # Backend application logic
+├── kubernetes/           # Kubernetes manifests
+├── screenshots/          # Application screenshots
 ├── Dockerfile
 ├── docker-compose.yml
 ├── go.mod
