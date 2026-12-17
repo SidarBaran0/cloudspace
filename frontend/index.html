@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d2b">
+  <title>Cloudspace · A home for your ideas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h11a4 4 0 0 0 .4-8 6.5 6.5 0 0 0-12.6-1A4.6 4.6 0 0 0 7 18Z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8m-8 4h6"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 5 5 3-3 4 4"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M10 3v3h4v3h-4v3h4v3h-4v3h4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Zm-4 9 3 3 5-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6"/></symbol>
+    <symbol id="i-storage" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 12h18M7 8h.01M7 16h.01M11 8h6m-6 8h6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 4H4v16h5m1-8h11m-4-4 4 4-4 4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  </svg>
+  <div class="shell">
+    <aside>
+      <a class="brand" href="./" aria-label="Cloudspace home"><span class="brand-mark"><svg class="icon"><use href="#i-cloud"/></svg></span>cloudspace<span class="brand-dot">.</span></a>
+      <div class="workspace-label">PERSONAL WORKSPACE</div>
+      <button class="nav active" id="all-files"><svg class="icon"><use href="#i-grid"/></svg><span>All files</span><span id="nav-count">0</span></button>
+      <div class="sidebar-note"><span class="note-icon"><svg class="icon"><use href="#i-spark"/></svg></span><span class="sidebar-kicker">ROOM TO CREATE</span><h3>Big ideas.<br>One little space.</h3><p>From your first draft to your next big thing. Keep it all together.</p><div class="note-decoration" aria-hidden="true"><span></span><span></span><span></span></div></div>
+      <div class="sidebar-bottom"><div class="workspace-emblem">10</div><div><strong>Group 10</strong><span>DAT515 · Cloud computing</span></div><span class="secure-dot" title="Personal workspace"></span></div>
+    </aside>
+    <div class="main">
+      <header><div class="breadcrumb"><svg class="icon"><use href="#i-cloud"/></svg><span>Workspace</span><span class="crumb">/</span><strong>All files</strong></div><div class="account"><span id="mode-label">Personal workspace</span><span class="avatar" id="avatar">G</span><button class="text-button" id="link-keycloak-button" hidden>Link Keycloak account</button><button class="text-button" id="logout" hidden>Log out <svg class="icon"><use href="#i-logout"/></svg></button></div></header>
+      <main>
+        <div id="demo-banner" hidden><span class="demo-badge">DEMO</span><span>A little look around. Files in this demo stay in your browser session.</span><button id="exit-demo">Exit demo <svg class="icon exit-icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        <section id="login-view" aria-label="Sign in to your workspace">
+          <div class="login-art">
+            <span class="hero-pill"><span></span> YOUR NEXT IDEA STARTS HERE</span>
+            <h1>Less clutter.<br>More <em>possibility.</em></h1>
+            <p>A calm corner of the cloud for your notes, projects, and everything you’re working towards.</p>
+            <div class="file-composition" aria-hidden="true">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+              <div class="floating-tag"><span class="tiny-dot"></span> A place for everything</div>
+              <div class="art-sheet sheet-back"><svg class="icon"><use href="#i-image"/></svg></div>
+              <div class="art-sheet sheet-front"><span class="file-icon pdf"><svg class="icon"><use href="#i-file"/></svg></span><span class="sheet-label">THE NEXT BIG THING</span><b>Ideas worth keeping.</b><span>Your next chapter starts here.</span><div class="art-lines"><i></i><i></i><i></i></div><div class="sheet-bottom"><span class="sheet-avatar">You</span><span>In your own space</span><svg class="icon"><use href="#i-cloud"/></svg></div></div>
+              <div class="floating-cloud"><svg class="icon"><use href="#i-cloud"/></svg></div><div class="art-orbit"><svg class="icon"><use href="#i-spark"/></svg></div>
+            </div>
+            <div class="hero-bottom"><span>Built for your everyday.</span><span>Less noise. More focus. <svg class="icon"><use href="#i-arrow"/></svg></span></div>
+          </div>
+          <div class="login-panel"><span class="panel-eyebrow">YOUR PERSONAL CLOUD</span><h2>Good to have<br>you back<span>.</span></h2><p>Sign in and pick up where you left off.</p>
+            <form id="login-form"><label for="username">Username</label><input id="username" autocomplete="username" required placeholder="Enter your username"><label for="password">Password</label><div class="password-field"><input id="password" type="password" autocomplete="current-password" required placeholder="Enter your password"><button type="button" id="toggle-password" aria-label="Show password" aria-pressed="false"><svg class="icon"><use href="#i-eye"/></svg></button></div><button class="primary" id="login-button">Let’s get you in <svg class="icon"><use href="#i-arrow"/></svg></button></form>
+            <button type="button" class="secondary" id="keycloak-button">Sign in with Keycloak</button>
+           <button type="button" class="secondary" id="signup-button">Sign up</button>
+           <p class="login-caption"><svg class="icon"><use href="#i-shield"/></svg> Your files. Your account. Your own space.</p>
+            <details class="connection-check"><summary>Connection settings</summary><button type="button" class="text-button" id="check-connection">Check backend connection</button><p id="connection-status" role="status">Backend connection has not been checked.</p></details>
+            <div class="divider"><span>OR TAKE A LOOK FIRST</span></div><button class="secondary" id="demo-button">Explore the demo <svg class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
+        </section>
+        <section id="dashboard" hidden aria-label="Your files">
+          <div class="page-heading"><div><span class="eyebrow"><span class="tiny-dot"></span> YOUR SPACE, AT A GLANCE</span><h1>A home for your ideas<span class="heading-dot">.</span></h1><p>Everything you need. Right where you left it.</p></div><button class="primary" id="upload-button" aria-label="Upload a file"><svg class="icon"><use href="#i-upload"/></svg> Upload a file</button><input type="file" id="file-input" hidden></div>
+          <div class="stats"><article><span class="stat-icon lavender"><svg class="icon"><use href="#i-file"/></svg></span><div><span>Total files</span><strong id="total-files">0 <small>files in your space</small></strong></div><span class="stat-detail">Your collection</span></article><article><span class="stat-icon peach"><svg class="icon"><use href="#i-storage"/></svg></span><div><span>Storage used</span><strong id="storage-used">0 B</strong></div><span class="stat-detail">A little room for more</span></article><article class="workspace-stat"><span class="stat-icon green"><svg class="icon"><use href="#i-cloud"/></svg></span><div><span>Made for your everyday</span><strong class="stat-copy">Small space. Big possibilities.</strong></div><svg class="stat-flower icon"><use href="#i-spark"/></svg></article></div>
+          <div class="collection-tabs" role="group" aria-label="File collection">
+  <button id="owned-tab" aria-pressed="true">My files</button>
+  <button id="shared-tab" aria-pressed="false">Shared with me</button>
+  <button id="shared-by-me-tab" aria-pressed="false">Shared by me</button>
+</div>
+          <p id="collection-status" role="status" hidden></p>
+          <div class="files-card"><div class="files-toolbar"><div class="files-title"><h2><span id="collection-title">Your collection</span> <span id="collection-count">0</span></h2><p id="collection-description">Good things, all in one place.</p><span id="file-count" hidden>0</span></div><label class="search"><svg class="icon"><use href="#i-search"/></svg><input id="search" placeholder="Find a file…" aria-label="Search your files"></label><button class="refresh" id="refresh" aria-label="Refresh files"><svg class="icon"><use href="#i-refresh"/></svg></button></div>
+            <div class="table-scroll"><table><thead><tr><th scope="col">FILE NAME</th><th scope="col">SIZE</th><th scope="col">DATE ADDED</th><th scope="col"><span class="sr-only">File actions</span></th></tr></thead><tbody id="file-list"></tbody></table></div>
+            <div id="empty-state" hidden><span><svg class="icon"><use href="#i-cloud"/></svg></span><h3>A fresh start.</h3><p>Upload your first file and make this space yours.</p></div><div class="table-footer"><span id="showing-count"></span><span><span class="tiny-dot"></span> A little more organized.</span></div>
+          </div><div class="bottom-note"><svg class="icon"><use href="#i-spark"/></svg><span>Make room for what’s next.</span></div>
+        </section>
+        <div id="message" role="status" hidden></div>
+        <footer><span>cloudspace<span class="footer-dot">.</span><span class="footer-tagline">A little space. A lot of possibility.</span></span><span>Made for DAT515 <span class="footer-separator">/</span> Group 10</span></footer>
+      </main>
+    </div>
+  </div>
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <div class="share-heading"><div><span class="eyebrow">FILE SHARING</span><h2 id="share-title">Share file</h2></div><button type="button" id="close-sharing" class="text-button" aria-label="Close sharing">Close</button></div>
+    <p id="share-filename"></p><p class="share-help">Give another registered user download access. You keep ownership.</p>
+    <form id="share-form"><label for="share-username">Recipient username</label><div class="share-fields"><input id="share-username" required autocomplete="off" placeholder="Enter a username"><button class="primary" id="submit-share">Share file</button></div></form>
+    <p id="share-status" role="status" hidden></p>
+    <h3>Shared in this session</h3><p class="share-help">This list shows recipients you share with during this sign-in session.</p><ul id="share-receipts"></ul>
+    <details class="earlier-shares"><summary>Revoke an earlier share</summary><p class="share-help">Enter the recipient user ID from your original sharing confirmation.</p><form id="revoke-form"><label for="revoke-user-id">Recipient user ID</label><div class="share-fields"><input id="revoke-user-id" inputmode="numeric" pattern="[0-9]+" required placeholder="User ID"><button class="secondary" id="submit-revoke">Revoke access</button></div></form></details>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

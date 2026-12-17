@@ -1,0 +1,14 @@
+{
+  "name": "cloudspace-frontend-checks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test browser.test.js"
+  },
+  "devDependencies": {
+    "playwright": "1.64.1"
+  },
+  "dependencies": {
+    "keycloak-js": "26.2.5"
+  }
+}

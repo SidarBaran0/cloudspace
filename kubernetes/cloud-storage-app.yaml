@@ -1,0 +1,117 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-storage-app
+  namespace: cloud-storage
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cloud-storage-app
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        app: cloud-storage-app
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 100
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: app
+          image: sidarbaran0/dat515-app:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: APP_ORIGIN
+              value: "https://cloudspace.example.com"
+            - name: KEYCLOAK_ISSUER
+              value: "https://cloudspace.example.com/realms/cloud-storage"
+            - name: KEYCLOAK_CLIENT_ID
+              value: "cloud-storage-frontend"
+            - name: KEYCLOAK_INTERNAL_URL
+              value: "http://keycloak.cloud-storage.svc.cluster.local:8080"
+            - name: PORT
+              value: "8080"
+            - name: POSTGRES_HOST
+              value: postgres
+            - name: POSTGRES_PORT
+              value: "5432"
+            - name: POSTGRES_DB
+              value: cloudstorage
+            - name: POSTGRES_USER
+              value: cloudstorage
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-credentials
+                  key: POSTGRES_PASSWORD
+            - name: SWIFT_CONTAINER
+              value: dat515-files
+            - name: OS_AUTH_URL
+              valueFrom:
+                secretKeyRef:
+                  name: swift-credentials
+                  key: OS_AUTH_URL
+            - name: OS_PROJECT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: swift-credentials
+                  key: OS_PROJECT_ID
+            - name: OS_PROJECT_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: swift-credentials
+                  key: OS_PROJECT_NAME
+            - name: OS_USER_DOMAIN_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: swift-credentials
+                  key: OS_USER_DOMAIN_NAME
+            - name: OS_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: swift-credentials
+                  key: OS_USERNAME
+            - name: OS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: swift-credentials
+                  key: OS_PASSWORD
+            - name: OS_REGION_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: swift-credentials
+                  key: OS_REGION_NAME
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
